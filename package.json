@@ -1,0 +1,51 @@
+{
+  "name": "inferencelab",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint app lib components tests",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run lib",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/d3-scale": "^4.0.9",
+    "@types/katex": "^0.16.8",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "d3-scale": "^4.0.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "katex": "^0.19.1",
+    "lucide-react": "^1.93.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.2",
+    "prettier": "^3.10.3",
+    "radix-ui": "^1.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.50.0"
+  }
+}
