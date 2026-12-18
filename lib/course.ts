@@ -1,3 +1,5 @@
+import { schedulingTopics } from "./scheduling-topics";
+import { memoryTopics } from "./memory-topics";
 export const modules = [
   "LLM Inference Fundamentals",
   "Memory Management",
@@ -92,6 +94,8 @@ export const lessons = [
     "Optimize data reuse left of the ridge and arithmetic efficiency to its right.",
   ],
   ...fundamentals,
+  ...memoryTopics,
+  ...schedulingTopics,
 ] as const;
 export const title = (i: number) => topics[lessons[i][1]][lessons[i][2]];
 export const url = (i: number) => "/learn/" + lessons[i][0];

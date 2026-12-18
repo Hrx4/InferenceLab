@@ -1,0 +1,74 @@
+.plan button[aria-pressed="true"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.timeline {
+  display: flex;
+  gap: 3px;
+  overflow: auto;
+  padding: 6px 0 12px;
+}
+.plan .timeline button {
+  flex: 1;
+  min-width: 28px;
+  padding: 4px 2px;
+  font: 13px monospace;
+  color: var(--sub);
+}
+.plan .timeline button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mint) 12%, var(--panel));
+  color: var(--mint);
+}
+.timeline span {
+  display: block;
+  margin-top: 5px;
+  background: var(--border);
+  border-radius: 4px;
+  line-height: 32px;
+}
+.timeline span.unit {
+  height: 14px;
+}
+.timeline [data-job="A"] {
+  background: var(--mint);
+  color: var(--bg);
+}
+.timeline [data-job="B"] {
+  background: var(--cache);
+  color: var(--bg);
+}
+.timeline [data-job="C"] {
+  background: var(--mem);
+  color: var(--bg);
+}
+.timeline [data-job="D"] {
+  background: #edbc65;
+  color: #151923;
+}
+.summaryline,
+.timebar {
+  padding-top: 16px;
+  font: 14px/1.6 monospace;
+}
+.timebar b {
+  float: right;
+  color: var(--mint);
+}
+.timebar progress {
+  height: 12px;
+}
+.timebar:first-of-type progress::-webkit-progress-value {
+  background: var(--cache);
+}
+.tone20,
+.tone23,
+.tone25 {
+  --tone: var(--cache);
+}
+.tone21,
+.tone24 {
+  --tone: var(--mem);
+}
+.timeline {
+  position: relative;
+}

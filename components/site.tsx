@@ -22,6 +22,7 @@ import { Button } from "./ui/button";
 import Intro from "./intro.mdx";
 import { Stack, Mini } from "./art";
 import Lab from "./lab";
+import { Visual } from "./visual";
 import { guides } from "../lib/explanations";
 type Data = { done: number[]; saved: number[]; light: boolean };
 const useData = create<Data>()(
@@ -249,6 +250,7 @@ export function Reader({ i }: { i: number }) {
         <h1>{title(i)}</h1>
         <div className="jump">
           <a href="#explanation">Explanation</a>
+          <a href="#visual">Visual</a>
           <a href="#experiment">Try it</a>
           <a href="#math">Math</a>
           <a href="#quiz">Quiz</a>
@@ -256,6 +258,7 @@ export function Reader({ i }: { i: number }) {
         <div className="guide" id="explanation">
           <h2>{guide.question}</h2>
           <p>{guide.story}</p>
+          <Visual key={l[0]} slug={l[0]} />
           <p>{guide.idea}</p>
           <h3>{guide.why}</h3>
           <p>{guide.reason}</p>
@@ -266,7 +269,7 @@ export function Reader({ i }: { i: number }) {
         </div>
         <Lab key={i} i={i} />
         <div className="guide">
-          <h3>What the result tells you</h3>
+          <h3>Guided experiment explained</h3>
           <p>{guide.result}</p>
         </div>
         <h2 id="math">How the calculation works</h2>
@@ -360,7 +363,7 @@ export function Playground() {
       </div>
       <Lab key={i} i={i} />
       <div className="guide">
-        <h3>What the result tells you</h3>
+        <h3>Guided experiment explained</h3>
         <p>{guide.result}</p>
       </div>
       <Link href={url(i)}>Read lesson →</Link>

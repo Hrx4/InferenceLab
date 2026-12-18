@@ -1,3 +1,5 @@
+@import "./scheduling.css";
+@import "./visual.css";
 @import "tailwindcss";
 :root {
   color-scheme: dark;
@@ -625,4 +627,71 @@ progress::-moz-progress-bar {
   .guide h3 {
     font-size: 19px;
   }
+}
+
+.trace,
+.headrow,
+.branch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+  font: 14px monospace;
+}
+.trace div {
+  flex: 1;
+}
+.trace progress {
+  height: 9px;
+  margin: 4px 0;
+}
+.trace progress:first-child::-webkit-progress-value {
+  background: var(--mem);
+}
+.blocks .slots {
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border-color: var(--mem);
+}
+.slots i {
+  width: 12px;
+  height: 16px;
+  border: 1px solid var(--sub);
+  border-radius: 2px;
+}
+.slots .filled {
+  background: var(--cache);
+  border-color: var(--cache);
+}
+.blocks span {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.headrow {
+  color: var(--mem);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+.headrow .blocks {
+  flex: 1;
+}
+.qtable {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr 1fr;
+  text-align: right;
+  font: clamp(12px, 2vw, 15px)/2.25 monospace;
+  border-bottom: 1px solid var(--border);
+}
+.tone12,
+.tone14,
+.tone18 {
+  --tone: var(--mem);
+}
+.tone11,
+.tone13,
+.tone16 {
+  --tone: var(--cache);
 }

@@ -1,0 +1,66 @@
+.concept {
+  margin: 26px 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  overflow: hidden;
+}
+.vbar,
+.vbar div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.vbar {
+  padding: 14px 18px;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.vbar button {
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--sub);
+  font-size: 13px;
+  border: 1px solid var(--border);
+}
+.vbar button[aria-pressed="true"],
+.vbar button:hover {
+  color: var(--mint);
+  background: color-mix(in srgb, var(--mint) 9%, transparent);
+  border-color: var(--mint);
+}
+.concept svg {
+  width: 100%;
+  font-family: monospace;
+  height: auto;
+  max-height: 272px;
+  padding: 10px 0;
+  background:
+    radial-gradient(var(--border) 0.8px, transparent 1px) 0 0/16px 16px,
+    var(--bg);
+}
+.concept figcaption {
+  padding: 16px 20px;
+  font-size: 16px;
+  line-height: 1.6;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 540px) {
+  .vbar {
+    padding: 12px;
+  }
+  .vbar button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .concept figcaption {
+    padding: 12px;
+    font-size: 15px;
+  }
+  .jump {
+    gap: 12px;
+    font-size: 13px;
+  }
+}

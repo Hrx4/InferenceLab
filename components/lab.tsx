@@ -19,8 +19,12 @@ const defaults = [
   [11, 4],
   [60, 2, 300],
 ];
+import { Scheduling } from "./scheduling";
+import { MemoryLab } from "./memory";
 import { Fundamentals } from "./fundamentals";
 export default function Lab({ i }: { i: number }) {
+  if (i >= 19) return <Scheduling i={i} />;
+  if (i >= 11) return <MemoryLab i={i} />;
   return i >= 5 ? <Fundamentals i={i} /> : <Core i={i} />;
 }
 function Core({ i }: { i: number }) {

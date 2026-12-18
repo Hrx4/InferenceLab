@@ -1,3 +1,5 @@
+import { schedulingGuides } from "./scheduling-topics";
+import { memoryGuides } from "./memory-topics";
 import type { lessons } from "./course";
 type Guide = {
   question: string;
@@ -10,6 +12,8 @@ type Guide = {
   formula: string;
 };
 export const guides: Record<(typeof lessons)[number][0], Guide> = {
+  ...memoryGuides,
+  ...schedulingGuides,
   tokens: {
     question: "How does “the cat” become numbers?",
     story:

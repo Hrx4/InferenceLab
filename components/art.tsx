@@ -78,6 +78,105 @@ export function Stack() {
   );
 }
 export function Mini({ i }: { i: number }) {
+  if (i >= 19)
+    return (
+      <svg viewBox="0 0 320 126" width="100%" aria-hidden>
+        {Array.from({ length: 32 }, (_, n) => {
+          const x = n % 8,
+            y = Math.floor(n / 8),
+            active =
+              i === 20
+                ? x < 8 - y * 2
+                : i === 21
+                  ? true
+                  : i === 22 || i === 23
+                    ? x + y < 8
+                    : x < [3, 7, 4, 6][(i + y) % 4];
+          return (
+            <rect
+              key={n}
+              x={27 + x * 34}
+              y={21 + y * 22}
+              width="29"
+              height="17"
+              rx="4"
+              fill={
+                (i === 21 && x >= 8 - y * 2) || (i === 22 && y < 2)
+                  ? "var(--mem)"
+                  : "currentColor"
+              }
+              opacity={active ? 0.84 : 0.13}
+            />
+          );
+        })}
+      </svg>
+    );
+  if (i >= 11)
+    return (
+      <svg viewBox="0 0 320 126" width="100%" aria-hidden>
+        {Array.from({ length: 8 }, (_, j) => {
+          const group = i === 16 ? Math.floor(j / 4) : i === 17 ? 0 : j;
+          const x = 48 + j * 32,
+            y = i === 17 ? 160 : i === 16 ? 96 + group * 128 : x;
+          return (
+            <g key={j}>
+              {i >= 15 && i <= 17 ? (
+                <>
+                  <rect
+                    x={x - 11}
+                    y="22"
+                    width="22"
+                    height="18"
+                    rx="4"
+                    fill="currentColor"
+                  />
+                  <path
+                    d={"M" + x + " 40 L" + y + " 82"}
+                    stroke="currentColor"
+                    opacity=".65"
+                  />
+                  <rect
+                    x={y - 12}
+                    y="82"
+                    width="24"
+                    height="20"
+                    rx="4"
+                    fill="var(--mem)"
+                  />
+                </>
+              ) : (
+                Array.from({ length: 4 }, (_, r) => (
+                  <rect
+                    key={r}
+                    x={x - 13}
+                    y={22 + r * 22}
+                    width="26"
+                    height="16"
+                    rx="3"
+                    fill="currentColor"
+                    fillOpacity={
+                      i === 18
+                        ? (j + 1) / 9
+                        : j <
+                            (i === 11
+                              ? 3 + r
+                              : i === 12
+                                ? 7 - r
+                                : i === 13
+                                  ? 4
+                                  : 6)
+                          ? 0.8
+                          : 0.1
+                    }
+                    stroke={i === 14 && j > 3 ? "var(--mem)" : "currentColor"}
+                  />
+                ))
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    );
   if (i >= 5)
     return (
       <svg viewBox="0 0 320 126" width="100%" aria-hidden>

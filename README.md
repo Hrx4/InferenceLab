@@ -17,3 +17,14 @@ All eight Module 1 lessons are published alongside the three existing memory and
 
 ## Lesson explanations
 The reader presents an intuitive walkthrough, a guided experiment and interpretation, and a plain-language explanation of the equation for every published lesson. The playground includes a short introduction and experiment. Search includes guide text. Add an entry to lib/explanations.ts for each new slug. The walkthroughs assume the lab starts at its defaults.
+
+## Milestone 3 · Memory management
+All ten memory lessons are published. The eight new labs cover cache reuse, internal fragmentation, full-block prefix sharing, reference counting and copy-on-write, MHA/GQA/MQA and symmetric KV quantization. Models and tests live in lib/cache.ts and lib/cache.test.ts. Lesson data and guides are in lib/memory-topics.ts. Numeric IDs 11 through 18 are reserved for these labs. The playground uses the same controls as the reader.
+
+These examples use token counts instead of timing, whitespace tokens for prefix matching, a single-threaded reference pool and ideal packed codes. They do not simulate GPU kernels, eviction, asynchronous writes or model quality. The 32 remaining lessons include scheduling, optimization, distributed serving and system design. Run the setup and test commands above.
+
+## Visual walkthroughs
+Every published lesson includes a three-view SVG figure before its lab. Use the Visual jump link to reach it. These are independent illustrative examples, not live measurements or controls for the lab below. See components/visual.tsx and tests/visual.spec.ts.
+
+## Milestone 4 · Scheduling and throughput
+Module 3 now covers eight lessons, including the earlier roofline lab. The seven additional lessons use lib/scheduling.ts, components/scheduling.tsx and lib/scheduling-topics.ts. Numeric IDs 19 to 25 preserve older saved progress. Compare decode-only two-slot FIFO schedules with configurable arrivals, or budget prompt chunks beside two active decoders. Playback uses deterministic ticks. Individual rounds can differ in real duration. Capacity and arrival assumptions are deliberately small and exclude preemption. Routing and transfer examples use hypothetical rates and omit overlap. The remaining 25 lessons cover inference optimizations, distributed inference and system design. Use the validation commands above and tests/scheduling.spec.ts for browser coverage.
